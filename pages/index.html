@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게시글 목록 - 정글 게시판</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">정글 게시판</a>
+      <nav>
+        <a href="/" class="active">게시글 목록</a>
+        <a href="/write">글쓰기</a>
+        <a href="/assistant">AI 도우미</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>게시글 목록</h1>
+      <a class="btn primary" href="/write">글쓰기</a>
+    </div>
+    <p id="status" class="muted">불러오는 중…</p>
+    <table class="post-table" id="post-table" hidden>
+      <thead>
+        <tr>
+          <th class="num">번호</th>
+          <th>제목</th>
+          <th class="author">작성자</th>
+          <th>태그</th>
+          <th class="date">작성일</th>
+        </tr>
+      </thead>
+      <tbody id="post-rows"></tbody>
+    </table>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/list.js"></script>
+</body>
+</html>

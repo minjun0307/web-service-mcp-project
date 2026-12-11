@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글쓰기 - 정글 게시판</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">정글 게시판</a>
+      <nav>
+        <a href="/">게시글 목록</a>
+        <a href="/write" class="active">글쓰기</a>
+        <a href="/assistant">AI 도우미</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>글쓰기</h1>
+
+    <form id="write-form" class="form card">
+      <div class="row">
+        <label for="author">작성자</label>
+        <input id="author" name="author" maxlength="50" required placeholder="닉네임 (예: student01)">
+      </div>
+      <div class="row">
+        <label for="title">제목</label>
+        <input id="title" name="title" maxlength="200" required placeholder="제목을 입력하세요">
+      </div>
+      <div class="row">
+        <label for="body">본문</label>
+        <textarea id="body" name="body" rows="10" maxlength="10000" required placeholder="질문이나 정리한 내용을 입력하세요"></textarea>
+      </div>
+      <div class="row">
+        <label for="tags">태그</label>
+        <input id="tags" name="tags" placeholder="쉼표로 구분 (예: OS, thread, context-switch)">
+        <small class="muted">최대 10개, 태그 하나는 30자 이하</small>
+      </div>
+      <div id="write-error" class="form-error" hidden></div>
+      <div class="actions">
+        <button type="button" id="check-btn" class="btn">AI로 점검</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+
+    <section id="check-result" class="ai-result" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/write.js"></script>
+</body>
+</html>
